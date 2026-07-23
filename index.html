@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDEN — Restaurant &amp; Lounge, Kings Hwy Brooklyn</title>
+<meta name="description" content="Modern European kitchen, curated cocktails and premium hookah on Kings Highway, Brooklyn. Open till 2 AM.">
+<style>
+:root{
+  --bg:#07100c;--panel:#0c1a13;--emerald:#1e6f4f;--leaf:#3fae7c;--mint:#8fe6bf;
+  --blue:#2f66ff;--gold:#d3a95c;--txt:#e9f3ed;--dim:#9ab4a7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+.wrap{width:min(1100px,92%);margin:0 auto}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:100;background:rgba(7,16,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(63,174,124,.15)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:.95rem 0}
+.logo{font-family:Georgia,serif;font-size:1.5rem;letter-spacing:.35em;color:var(--txt);text-decoration:none}
+.logo span{color:var(--leaf)}
+.nav-links{display:none;gap:2rem;list-style:none}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--mint)}
+.nav-cta{border:1px solid var(--gold);color:var(--gold);text-decoration:none;padding:.5rem 1.3rem;border-radius:99px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--bg)}
+@media(min-width:800px){.nav-links{display:flex}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:
+  radial-gradient(ellipse 70% 55% at 80% 15%,rgba(47,102,255,.22),transparent 60%),
+  radial-gradient(ellipse 60% 70% at 10% 90%,rgba(30,111,79,.4),transparent 65%),var(--bg)}
+.leaves{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.leaf{position:absolute;font-size:1.5rem;opacity:.14;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(12deg)}}
+.hero-in{position:relative;padding:7rem 0 5rem}
+.hero .kicker{color:var(--gold);letter-spacing:.4em;text-transform:uppercase;font-size:.78rem;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(3.4rem,14vw,7.5rem);letter-spacing:.18em;line-height:1;background:linear-gradient(120deg,#fff 20%,var(--mint) 60%,var(--leaf));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.1rem,4vw,1.5rem);color:var(--dim);margin:.9rem 0 2.2rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.9rem;border-radius:99px;text-decoration:none;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-gold{background:var(--gold);color:#12100a;box-shadow:0 10px 30px rgba(211,169,92,.3)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(211,169,92,.42)}
+.btn-line{border:1px solid rgba(143,230,191,.4);color:var(--mint)}
+.btn-line:hover{border-color:var(--mint);transform:translateY(-2px)}
+.hero-meta{display:flex;gap:2rem;flex-wrap:wrap;margin-top:3rem;color:var(--dim);font-size:.85rem;letter-spacing:.06em}
+.hero-meta b{color:var(--txt);display:block;font-size:1.05rem;letter-spacing:.02em}
+
+/* marquee */
+.marquee{border-block:1px solid rgba(211,169,92,.25);padding:.9rem 0;overflow:hidden;background:rgba(12,26,19,.6)}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:slide 26s linear infinite;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;font-size:.78rem;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:5rem 0}
+.eyebrow{color:var(--leaf);letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;margin-bottom:.7rem}
+.sec-title{font-size:clamp(2rem,6vw,3rem);margin-bottom:.9rem}
+.sec-sub{color:var(--dim);max-width:38rem;margin-bottom:2.6rem}
+
+/* experience cards */
+.exp-grid{display:grid;gap:1.1rem}
+@media(min-width:760px){.exp-grid{grid-template-columns:repeat(3,1fr)}}
+.exp{background:linear-gradient(160deg,var(--panel),#081209);border:1px solid rgba(63,174,124,.18);border-radius:22px;padding:2rem 1.6rem;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.exp:hover{transform:translateY(-6px);border-color:rgba(211,169,92,.5)}
+.exp::after{content:"";position:absolute;inset:auto -30% -50% auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(47,102,255,.18),transparent 70%)}
+.exp .ico{font-size:2rem;margin-bottom:1rem}
+.exp h3{font-size:1.3rem;margin-bottom:.5rem;color:#fff}
+.exp p{color:var(--dim);font-size:.93rem}
+
+/* menu */
+.menu-cols{display:grid;gap:2.5rem}
+@media(min-width:820px){.menu-cols{grid-template-columns:1fr 1fr}}
+.menu-cat h3{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;font-family:'Segoe UI',sans-serif;border-bottom:1px solid rgba(211,169,92,.3);padding-bottom:.6rem;margin-bottom:1rem}
+.mi{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.65rem 0}
+.mi .n{color:var(--txt);font-size:1rem}
+.mi .d{color:var(--dim);font-size:.82rem;display:block}
+.mi .p{color:var(--mint);font-family:Georgia,serif;white-space:nowrap}
+.mi .dots{flex:1;border-bottom:1px dotted rgba(154,180,167,.3);transform:translateY(-4px)}
+
+/* hookah feature */
+.smoke-band{background:
+ radial-gradient(ellipse 70% 100% at 50% 120%,rgba(47,102,255,.25),transparent 70%),
+ linear-gradient(180deg,var(--panel),#050d08);border-block:1px solid rgba(47,102,255,.2);text-align:center;position:relative;overflow:hidden}
+.smoke{position:absolute;bottom:-40px;border-radius:50%;filter:blur(30px);background:rgba(143,230,191,.08);animation:rise 11s linear infinite}
+@keyframes rise{from{transform:translateY(0) scale(1);opacity:.7}to{transform:translateY(-130vh) scale(2.4);opacity:0}}
+.smoke-band .wrap{position:relative}
+.flavors{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.6rem}
+.chip{border:1px solid rgba(143,230,191,.35);color:var(--mint);border-radius:99px;padding:.45rem 1.1rem;font-size:.82rem;letter-spacing:.05em;transition:all .3s}
+.chip:hover{background:rgba(63,174,124,.15);transform:translateY(-2px)}
+
+/* reviews */
+.rev-grid{display:grid;gap:1.1rem}
+@media(min-width:760px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
+.rev{background:var(--panel);border:1px solid rgba(63,174,124,.16);border-radius:20px;padding:1.7rem}
+.stars{color:var(--gold);letter-spacing:.2em;margin-bottom:.7rem}
+.rev p{font-size:.95rem}
+.rev .who{margin-top:1rem;color:var(--dim);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* visit */
+.visit-grid{display:grid;gap:1.5rem}
+@media(min-width:820px){.visit-grid{grid-template-columns:1fr 1fr;align-items:stretch}}
+.card{background:var(--panel);border:1px solid rgba(63,174,124,.18);border-radius:20px;padding:1.8rem}
+.card .row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed rgba(154,180,167,.18);font-size:.93rem}
+.card .row:last-child{border:0}
+.card .row b{color:var(--mint);font-weight:500}
+.map{border-radius:20px;overflow:hidden;border:1px solid rgba(63,174,124,.25);min-height:300px}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;filter:invert(.9) hue-rotate(160deg) saturate(.7)}
+
+footer{border-top:1px solid rgba(63,174,124,.15);padding:3rem 0 2rem;color:var(--dim)}
+footer .logo{font-size:1.8rem}
+footer .fgrid{display:grid;gap:1.5rem;margin:1.5rem 0}
+@media(min-width:700px){footer .fgrid{grid-template-columns:repeat(3,1fr)}}
+footer a{color:var(--mint);text-decoration:none}
+.demo-note{border-top:1px solid rgba(255,255,255,.08);padding-top:1.2rem;font-size:.75rem;opacity:.55}
+
+/* sticky bar */
+.callbar{position:fixed;bottom:0;left:0;right:0;z-index:90;display:flex;background:#0a150f;box-shadow:0 -8px 30px rgba(0,0,0,.5);border-top:1px solid rgba(211,169,92,.25)}
+.callbar a{flex:1;text-align:center;padding:1rem .5rem;color:var(--txt);text-decoration:none;font-size:.88rem;letter-spacing:.06em}
+.callbar .gold{background:var(--gold);color:#12100a;font-weight:600}
+@media(min-width:800px){.callbar{display:none}}
+body{padding-bottom:54px}
+@media(min-width:800px){body{padding-bottom:0}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.leaf,.smoke,.marquee-track{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">EDE<span>N</span></a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hookah">Hookah</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="nav-cta" href="tel:+14143677777">Reserve</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="leaves" id="leaves"></div>
+  <div class="wrap hero-in">
+    <p class="kicker reveal">Restaurant · Lounge · Hookah</p>
+    <h1 class="reveal d1">EDEN</h1>
+    <p class="sub reveal d2">A garden after dark, on Kings Highway.</p>
+    <div class="hero-ctas reveal d3">
+      <a class="btn btn-gold" href="tel:+14143677777">Reserve a Table</a>
+      <a class="btn btn-line" href="#menu">Explore the Menu</a>
+    </div>
+    <div class="hero-meta reveal d3">
+      <div><b>Open till 2 AM</b>Tue – Sun</div>
+      <div><b>811 Kings Hwy</b>Brooklyn, NY</div>
+      <div><b>★ 4.4</b>guest rating</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="marquee-track" id="mq">
+  <span>Curated Cocktails</span><span>✦</span><span>Premium Hookah</span><span>✦</span><span>Modern European Kitchen</span><span>✦</span><span>Late Night till 2 AM</span><span>✦</span><span>Private Events</span><span>✦</span>
+</div></div>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow reveal">The setting</p>
+    <h2 class="sec-title reveal">Lush. Plush. Late.</h2>
+    <p class="sec-sub reveal">A living green wall, blue-lit velvet seating and marble tables — built for long nights and good company.</p>
+    <div class="exp-grid">
+      <div class="exp reveal"><div class="ico">🌿</div><h3>The Garden Room</h3><p>Dine beneath the living wall. Modern European plates, from our signature Eden burger to fresh pastas and steak.</p></div>
+      <div class="exp reveal d1"><div class="ico">🍸</div><h3>The Cocktail Hour</h3><p>A curated list of house cocktails and specialty teas, poured under the blue lights until 2 AM.</p></div>
+      <div class="exp reveal d2"><div class="ico">🎉</div><h3>Private Nights</h3><p>Birthdays, engagements, late-night celebrations — book the lounge and make it yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <p class="eyebrow reveal">From the kitchen</p>
+    <h2 class="sec-title reveal">Menu highlights</h2>
+    <p class="sec-sub reveal">Everything made in-house, served from lunch through late night. Full menu available for takeout &amp; delivery.</p>
+    <div class="menu-cols">
+      <div class="menu-cat reveal">
+        <h3>Kitchen</h3>
+        <div class="mi"><span class="n">Eden Burger<span class="d">house blend, signature sauce, brioche</span></span><span class="dots"></span><span class="p">18</span></div>
+        <div class="mi"><span class="n">Grilled Steak<span class="d">with mashed potatoes</span></span><span class="dots"></span><span class="p">34</span></div>
+        <div class="mi"><span class="n">Carbonara<span class="d">silky, classic, generous</span></span><span class="dots"></span><span class="p">21</span></div>
+        <div class="mi"><span class="n">Avocado Salad<span class="d">greens, citrus, seeds</span></span><span class="dots"></span><span class="p">16</span></div>
+        <div class="mi"><span class="n">Chicken Burger<span class="d">crispy or grilled</span></span><span class="dots"></span><span class="p">16</span></div>
+      </div>
+      <div class="menu-cat reveal d1">
+        <h3>Sweet &amp; Sips</h3>
+        <div class="mi"><span class="n">Lava Cake<span class="d">molten center, vanilla ice cream</span></span><span class="dots"></span><span class="p">12</span></div>
+        <div class="mi"><span class="n">Fruit Tower<span class="d">for the table</span></span><span class="dots"></span><span class="p">28</span></div>
+        <div class="mi"><span class="n">House Cocktails<span class="d">ask for tonight's list</span></span><span class="dots"></span><span class="p">15+</span></div>
+        <div class="mi"><span class="n">Specialty Teas<span class="d">by the pot</span></span><span class="dots"></span><span class="p">10</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="smoke-band" id="hookah">
+  <div class="wrap">
+    <p class="eyebrow reveal">The lounge</p>
+    <h2 class="sec-title reveal">Hookah, done properly</h2>
+    <p class="sec-sub reveal" style="margin-inline:auto">Premium tobacco, fresh coals all night, and one of the deepest flavor lists on Kings Highway.</p>
+    <div class="flavors reveal d1">
+      <span class="chip">Mint Storm</span><span class="chip">Blue Melon</span><span class="chip">Double Apple</span>
+      <span class="chip">Grape Frost</span><span class="chip">Lady Killer</span><span class="chip">Peach Ice</span>
+      <span class="chip">Love 66</span><span class="chip">Watermelon Chill</span><span class="chip">+ many more</span>
+    </div>
+    <div class="hero-ctas reveal d2" style="justify-content:center;margin-top:2rem">
+      <a class="btn btn-gold" href="tel:+14143677777">Reserve Your Set-Up</a>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <p class="eyebrow reveal">Guests say</p>
+    <h2 class="sec-title reveal">★ 4.4 and counting</h2>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>"Cozy and stylish — the green wall and blue lighting make every photo look incredible."</p><div class="who">— Guest review</div></div>
+      <div class="rev reveal d1"><div class="stars">★★★★★</div><p>"One of the better hookah spots in the area, hands down. Coals stayed fresh all night."</p><div class="who">— Guest review</div></div>
+      <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"Came for hookah, stayed for the food. The steak and lava cake were a real surprise."</p><div class="who">— Guest review</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <p class="eyebrow reveal">Find us</p>
+    <h2 class="sec-title reveal">811 Kings Highway</h2>
+    <div class="visit-grid">
+      <div class="card reveal">
+        <h3 style="margin-bottom:.8rem">Hours</h3>
+        <div class="row"><span>Monday</span><b>Closed</b></div>
+        <div class="row"><span>Tue – Thu</span><b>12:30 PM – 2:00 AM</b></div>
+        <div class="row"><span>Friday</span><b>1:30 PM – 2:00 AM</b></div>
+        <div class="row"><span>Sat – Sun</span><b>12:30 PM – 2:00 AM</b></div>
+        <div class="row"><span>Reservations</span><b><a href="tel:+14143677777" style="color:var(--mint);text-decoration:none">(414) 367-7777</a></b></div>
+        <div class="row"><span>Instagram</span><b><a href="https://www.instagram.com/eden_lounge_ny/" style="color:var(--mint);text-decoration:none">@eden_lounge_ny</a></b></div>
+      </div>
+      <div class="map reveal d1"><iframe loading="lazy" title="Map to Eden Lounge" src="https://www.google.com/maps?q=811+Kings+Hwy,+Brooklyn,+NY+11223&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">EDE<span>N</span></a>
+    <div class="fgrid">
+      <div>811 Kings Hwy<br>Brooklyn, NY 11223</div>
+      <div><a href="tel:+14143677777">(414) 367-7777</a><br>Tue–Sun · open till 2 AM</div>
+      <div>Kitchen · Cocktails · Hookah<br>Takeout on Grubhub &amp; Seamless</div>
+    </div>
+    <div class="demo-note">Demo website concept by darstac. Menu prices are illustrative placeholders — final pricing set by the venue.</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a href="https://maps.google.com/?q=811+Kings+Hwy+Brooklyn+NY+11223">📍 Directions</a>
+  <a class="gold" href="tel:+14143677777">Reserve a Table</a>
+</div>
+
+<script>
+// duplicate marquee for seamless loop
+const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
+// floating leaves
+const lv=document.getElementById('leaves');const glyphs=['🌿','🍃','✦'];
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='leaf';s.textContent=glyphs[i%3];
+ s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=(Math.random()*8)+'s';s.style.animationDuration=(7+Math.random()*6)+'s';
+ s.style.fontSize=(1+Math.random()*1.4)+'rem';lv.appendChild(s)}
+// smoke plumes
+const band=document.querySelector('.smoke-band');
+for(let i=0;i<6;i++){const p=document.createElement('div');p.className='smoke';
+ p.style.left=(5+Math.random()*90)+'%';p.style.width=p.style.height=(60+Math.random()*90)+'px';
+ p.style.animationDelay=(Math.random()*10)+'s';band.appendChild(p)}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
